@@ -1,0 +1,27 @@
+USER HUMAN INTEGRATION
+
+Original source (unchanged): project-root/human骨骼.glb
+Runtime asset: public/models/human-rigged.glb
+Regenerate: node scripts/prepare-rigged-human.mjs
+Validate geometry/animation: node scripts/check-rigged-human.mjs
+Browser validation: node scripts/check-ar-browser.mjs http://127.0.0.1:5173 --rigged-human
+
+The source contains one skin, 55 joints, 17,838 vertices and 33,240 triangles.
+It has a default white PBR material, no image textures and no animations.
+No source geometry was reduced, decimated or remeshed.
+
+The derived GLB preserves the skin/weights, UVs, normals and hierarchy.
+The existing local Walking.fbx and Smoking.fbx motions are retargeted offline
+to the actual A-pose and bone axes. Idle, Walking and Smoking clips are baked
+into the runtime GLB. Feet are grounded during baking, not per-frame on the CPU.
+
+Normal height: 1.75 metres. Existing per-scene visual scaling is preserved.
+Adjust height, visualScale and red/blue colors in src/agents/config.ts.
+Shared scan materials remain in src/agents/HumanModel.tsx.
+Animation selection/speed and cinematic appearance: src/agents/RiggedHuman.tsx.
+Independent skeletons/shared geometry/resource disposal: src/agents/riggedAvatar.ts.
+
+The old animated avatar is retained as a lazy-loaded failure fallback.
+Set modelUrl to null to select that fallback explicitly.
+Switching scenes preserves the existing per-scene actor state.
+No placement, navigation, collision, dialogue, smoke or discourse rules changed.
